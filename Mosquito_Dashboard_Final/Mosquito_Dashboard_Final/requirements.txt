@@ -1,0 +1,18 @@
+# ---- Dashboard / UI ----
+streamlit==1.38.0
+plotly==5.24.1
+fpdf2==2.7.9
+Pillow==10.4.0
+
+# ---- Interactive Outbreak Risk Map (geocoding) ----
+geopy==2.4.1
+
+# ---- Data processing ----
+pandas==2.2.2
+numpy==1.26.4
+openpyxl==3.1.5
+
+# ---- Machine Learning ----
+scikit-learn==1.5.1
+matplotlib==3.9.0
+xgboost==2.1.1   # optional - the pipeline auto-skips this model if the install fails

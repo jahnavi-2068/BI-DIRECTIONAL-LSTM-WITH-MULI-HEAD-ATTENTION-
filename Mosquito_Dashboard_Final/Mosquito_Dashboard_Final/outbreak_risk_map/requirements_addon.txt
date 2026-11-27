@@ -1,0 +1,6 @@
+# ---- New dependency required by outbreak_risk_map/ ----
+# Add this line to your existing requirements.txt.
+# Everything else this module uses (streamlit, plotly, pandas, openpyxl)
+# is already in your project's requirements.txt.
+
+geopy==2.4.1

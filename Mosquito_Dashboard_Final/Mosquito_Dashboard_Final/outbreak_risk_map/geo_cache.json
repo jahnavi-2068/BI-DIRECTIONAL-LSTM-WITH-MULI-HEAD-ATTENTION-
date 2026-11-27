@@ -1,0 +1,74 @@
+{
+  "India|Andhra Pradesh": {
+    "lat": 15.9129,
+    "lon": 79.74
+  },
+  "India|Karnataka": {
+    "lat": 15.3173,
+    "lon": 75.7139
+  },
+  "India|Maharashtra": {
+    "lat": 19.7515,
+    "lon": 75.7139
+  },
+  "India|Tamil Nadu": {
+    "lat": 11.1271,
+    "lon": 78.6569
+  },
+  "India|Kerala": {
+    "lat": 10.8505,
+    "lon": 76.2711
+  },
+  "Brazil|Sao Paulo": {
+    "lat": -23.5505,
+    "lon": -46.6333
+  },
+  "Brazil|Rio de Janeiro": {
+    "lat": -22.9068,
+    "lon": -43.1729
+  },
+  "Brazil|Bahia": {
+    "lat": -12.5797,
+    "lon": -41.7007
+  },
+  "Brazil|Amazonas": {
+    "lat": -3.4168,
+    "lon": -65.8561
+  },
+  "Philippines|Luzon": {
+    "lat": 16.0,
+    "lon": 121.0
+  },
+  "Philippines|Visayas": {
+    "lat": 11.0,
+    "lon": 123.5
+  },
+  "Philippines|Mindanao": {
+    "lat": 7.5,
+    "lon": 125.0
+  },
+  "Indonesia|Java": {
+    "lat": -7.6145,
+    "lon": 110.7122
+  },
+  "Indonesia|Sumatra": {
+    "lat": -0.5897,
+    "lon": 101.3431
+  },
+  "Indonesia|Bali": {
+    "lat": -8.3405,
+    "lon": 115.092
+  },
+  "Mexico|Yucatan": {
+    "lat": 20.7099,
+    "lon": -89.0943
+  },
+  "Mexico|Veracruz": {
+    "lat": 19.1738,
+    "lon": -96.1342
+  },
+  "Mexico|Jalisco": {
+    "lat": 20.6595,
+    "lon": -103.3494
+  }
+}

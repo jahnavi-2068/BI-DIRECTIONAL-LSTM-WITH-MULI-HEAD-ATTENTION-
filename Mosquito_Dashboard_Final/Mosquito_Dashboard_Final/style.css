@@ -1,0 +1,250 @@
+/* =========================================================
+   Mosquito Dashboard — Glassmorphism Dark Theme
+   ========================================================= */
+
+:root {
+    --neon-teal: #00F5D4;
+    --neon-blue: #00BBF9;
+    --neon-purple: #7B2FF7;
+    --neon-pink: #FF3D71;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --text-light: #F5F7FA;
+    --text-dim: #A9B4C0;
+}
+
+/* ---------- App background ---------- */
+.stApp {
+    background: linear-gradient(180deg, rgba(5,6,10,0.94) 0%, rgba(12,10,25,0.94) 55%, rgba(4,5,10,0.96) 100%),
+                url("app/static/background.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: var(--text-light);
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+}
+
+/* ---------- Hide default Streamlit chrome ---------- */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {background: transparent !important;}
+
+/* ---------- Sidebar ---------- */
+section[data-testid="stSidebar"] {
+    background: rgba(10, 12, 22, 0.75);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-right: 1px solid var(--glass-border);
+}
+section[data-testid="stSidebar"] * {
+    color: var(--text-light) !important;
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 {
+    color: var(--text-light) !important;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--neon-teal), var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+/* ---------- Glass Card (generic container) ---------- */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    margin-bottom: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 245, 212, 0.15);
+}
+
+/* ---------- KPI Cards ---------- */
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px 18px;
+    text-align: center;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    animation: floatIn 0.7s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(0, 245, 212, 0.25);
+}
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
+    background: conic-gradient(from 0deg, transparent, rgba(0,245,212,0.15), transparent 30%);
+    animation: rotateGlow 6s linear infinite;
+    z-index: 0;
+}
+.kpi-card * {
+    position: relative;
+    z-index: 1;
+}
+.kpi-icon {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+.kpi-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+.kpi-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-light);
+}
+.kpi-delta-up { color: var(--neon-teal); font-size: 13px; font-weight: 600; }
+.kpi-delta-down { color: var(--neon-pink); font-size: 13px; font-weight: 600; }
+
+@keyframes floatIn {
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 12px rgba(0,245,212,0.35); }
+    50% { box-shadow: 0 0 24px rgba(0,245,212,0.65); }
+}
+
+/* ---------- Badges / Risk pills ---------- */
+.risk-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.risk-low { background: rgba(0,245,212,0.15); color: var(--neon-teal); border: 1px solid var(--neon-teal); }
+.risk-medium { background: rgba(255,209,102,0.15); color: #FFD166; border: 1px solid #FFD166; }
+.risk-high { background: rgba(255,61,113,0.15); color: var(--neon-pink); border: 1px solid var(--neon-pink); }
+
+/* ---------- Header / Hero banner ---------- */
+.hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, rgba(0,245,212,0.08), rgba(123,47,247,0.08));
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 22px 30px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 22px;
+    animation: floatIn 0.8s ease both;
+}
+.hero-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+}
+.hero-sub {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* ---------- Tabs ---------- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background: rgba(255,255,255,0.04);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+}
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px;
+    color: var(--text-dim);
+    font-weight: 600;
+    padding: 8px 16px;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(90deg, rgba(0,245,212,0.18), rgba(123,47,247,0.18));
+    color: var(--text-light) !important;
+}
+
+/* ---------- Buttons ---------- */
+.stButton > button, .stDownloadButton > button {
+    background: linear-gradient(90deg, var(--neon-teal), var(--neon-blue));
+    color: #05060a;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 8px 18px;
+    transition: all 0.25s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,245,212,0.35);
+}
+
+/* ---------- DataFrame / Table ---------- */
+[data-testid="stDataFrame"] {
+    background: var(--glass-bg);
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    padding: 6px;
+}
+
+/* ---------- Metric widget fallback ---------- */
+[data-testid="stMetric"] {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(14px);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb { background: rgba(0,245,212,0.35); border-radius: 8px; }
+
+/* ---------- Footer note ---------- */
+.footer-note {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 18px 0 6px 0;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 30px;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 768px) {
+    .hero-banner { flex-direction: column; text-align: center; gap: 10px; }
+    .kpi-value { font-size: 24px; }
+    .hero-title { font-size: 22px; }
+}
